@@ -7,7 +7,7 @@
 
 **Summer energy-poverty screening for Spain's oldest housing, built so it never invents a number.**
 
-Live: https://voltura-web.onrender.com · Córdoba screening: https://voltura-web.onrender.com/cribado
+Live: https://getvoltura.tech · Córdoba screening: https://getvoltura.tech/cribado
 
 Built and run alone by [Houssain El Marouni](https://www.linkedin.com/in/houssain-elmarouni), from Tétouan, Morocco, since November 2025.
 
@@ -68,7 +68,7 @@ Live demo. No agency uses it yet. I'm looking for a first partner in Andalusia: 
 
 The screening says where a technical visit should look first. It is not a grade, a pass-or-fail verdict or a decision about any household. The calculator's figures are estimates, not energy, financial or legal advice.
 
-Single-family houses are scored but not published one by one: the public list, building pages and CSV export show buildings with two or more dwellings. An agency working with Voltura gets an access key that shows every scored building; each use of a key is logged. Privacy notice: https://voltura-web.onrender.com/privacy.html
+Single-family houses are scored but not published one by one: the public list, building pages and CSV export show buildings with two or more dwellings. An agency working with Voltura gets an access key that shows every scored building; each use of a key is logged. Privacy notice: https://getvoltura.tech/privacy.html
 
 ## Data sources and licences
 
