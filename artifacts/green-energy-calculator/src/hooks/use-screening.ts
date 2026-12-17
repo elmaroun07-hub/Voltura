@@ -50,7 +50,7 @@ export type PortfolioSummary = z.infer<typeof summarySchema>;
 
 const traceSchema = z.object({
   runId: z.string(),
-  row: z.record(z.unknown()),
+  row: z.record(z.string(), z.unknown()),
   sources: z.array(
     z.object({
       id: z.string(),

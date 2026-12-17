@@ -18,6 +18,8 @@ export const calculationInputSchema = z.object({
 });
 
 export type CalculationInput = z.infer<typeof calculationInputSchema>;
+// Form state before parsing: fields with a .default() may still be undefined.
+export type CalculationFormValues = z.input<typeof calculationInputSchema>;
 
 // ── LLM payload tolerance ────────────────────────────────────────────────────
 // NOTE: mirrored in artifacts/api-server/src/shared-routes.ts — keep in sync.

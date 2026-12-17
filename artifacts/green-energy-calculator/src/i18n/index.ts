@@ -112,7 +112,7 @@ export const zodErrorMap: ZodErrorMap = (issue) => {
   switch (issue.code) {
     case "too_small":
       // The only string with a minimum length on the form is the location.
-      if (issue.type === "string") return { message: t("validation.location") };
+      if (issue.origin === "string") return { message: t("validation.location") };
       return { message: t("validation.min", { min: n(issue.minimum) }) };
     case "too_big":
       return { message: t("validation.max", { max: n(issue.maximum) }) };
