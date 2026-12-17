@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { calculationInputSchema, type CalculationInput } from "@/lib/api";
+import { calculationInputSchema, type CalculationInput, type CalculationFormValues } from "@/lib/api";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,8 +20,8 @@ export function CalculatorForm({ onSubmit, isLoading }: CalculatorFormProps) {
   const { t, num } = useI18n();
   // Validation messages come from the catalog, in the language chosen when
   // the form validates — the schema itself carries no prose.
-  const form = useForm<CalculationInput>({
-    resolver: zodResolver(calculationInputSchema, { errorMap: zodErrorMap }),
+  const form = useForm<CalculationFormValues, unknown, CalculationInput>({
+    resolver: zodResolver(calculationInputSchema, { error: zodErrorMap }),
     defaultValues: {
       location: "",
       energyUsage: 5000,
@@ -152,13 +152,13 @@ export function CalculatorForm({ onSubmit, isLoading }: CalculatorFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="flex items-center gap-2">
-                      <Gauge className="w-4 h-4 text-primary" /> {t("calc.batteryEff", { pct: num(Math.round(field.value * 100)) })}
+                      <Gauge className="w-4 h-4 text-primary" /> {t("calc.batteryEff", { pct: num(Math.round((field.value ?? 0.9) * 100)) })}
                     </FormLabel>
                     <FormControl>
                       <Slider
                         data-testid="slider-battery-efficiency"
                         min={0.5} max={1.0} step={0.01}
-                        value={[field.value]}
+                        value={[field.value ?? 0.9]}
                         onValueChange={(vals) => field.onChange(vals[0])}
                         className="mt-3"
                       />
@@ -201,12 +201,12 @@ export function CalculatorForm({ onSubmit, isLoading }: CalculatorFormProps) {
                 name="roofAngle"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("calc.tilt", { deg: num(field.value) })}</FormLabel>
+                    <FormLabel>{t("calc.tilt", { deg: num(field.value ?? 30) })}</FormLabel>
                     <FormControl>
                       <Slider
                         data-testid="slider-roof-angle"
                         min={0} max={90} step={5}
-                        value={[field.value]}
+                        value={[field.value ?? 30]}
                         onValueChange={(vals) => field.onChange(vals[0])}
                         className="py-4"
                       />
