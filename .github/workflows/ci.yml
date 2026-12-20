@@ -33,9 +33,9 @@ jobs:
       # lockfile. pnpm 11 no longer reads `pnpm.onlyBuiltDependencies` from
       # package.json, which is why pnpm-workspace.yaml carries `allowBuilds:
       # esbuild: true`; without it the install fails ERR_PNPM_IGNORED_BUILDS.
+      # The pnpm version comes from package.json `packageManager`, the same
+      # pin Render's corepack uses, so CI and Render build with one pnpm.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
 
       - uses: actions/setup-node@v4
         with:
@@ -113,8 +113,6 @@ jobs:
       # nobody has on disk. Same defect class as the Typecheck step above — a
       # workflow authored without being run.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -158,8 +156,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
       - uses: actions/setup-node@v4
         with:
           node-version: 24
